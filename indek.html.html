@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIM-DUKOPS BABINSA KORAMIL — Arsip Bulanan RAR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            army: {
+              950: '#0f1f14',
+              900: '#1b3624',
+              800: '#274c33',
+              700: '#356344',
+              600: '#457a56',
+              100: '#e2efe6',
+              50: '#f3f8f4',
+            },
+            gold: {
+              500: '#c59b27',
+              400: '#dbb33f',
+              100: '#fbf4dc',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .drop-zone-active {
+      border-color: #1b3624 !important;
+      background-color: #e2efe6 !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="bg-army-900 text-white shadow-lg border-b-4 border-gold-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div
+          id="secretBrandingTrigger"
+          class="w-12 h-12 rounded-xl bg-army-800 border border-gold-400/60 flex items-center justify-center shadow-inner shrink-0 overflow-hidden cursor-pointer select-none"
+          aria-label="Logo Koramil"
+        >
+          <!-- Inline SVG Emblem -->
+          <svg id="defaultLogoSvg" class="w-7 h-7 text-gold-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.9 8 11.3 4.6-1.4 8-6.2 8-11.3V5.5L12 2zm0 3.3l5 2.2v4.2c0 3.7-2.2 7.2-5 8.5-2.8-1.3-5-4.8-5-8.5V7.5l5-2.2zm0 2.5l-1.3 2.7-3 .4 2.2 2.1-.5 3 2.6-1.4 2.6 1.4-.5-3 2.2-2.1-3-.4L12 7.8z" />
+          </svg>
+          <img id="customLogoImg" alt="Logo Koramil" class="hidden w-full h-full object-cover rounded-xl" />
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="appTitleDisplay" class="text-lg sm:text-xl font-extrabold tracking-tight uppercase">SIM-DUKOPS BABINSA KORAMIL</h1>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-400/40">
+              ARSIP RAR BULANAN
+            </span>
+          </div>
+          <p id="appSubtitleDisplay" class="text-xs sm:text-sm text-army-100/85">
+            Sistem Penyimpanan &amp; Unduh Dokumen Dukungan Operasi Bulanan Personel
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button
+          id="btnOpenUpload"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-army-950 font-bold text-sm shadow transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          Upload Arsip RAR
+        </button>
+        <button
+          id="btnExportCsv"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-army-800 hover:bg-army-700 text-white font-medium text-sm border border-army-600 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          Rekap CSV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mode Banner -->
+  <div id="modeBanner" class="bg-army-50 border-b border-army-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-army-900">
+        <span id="modeDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+        <span id="modeText" class="font-medium">
+          Mode Penyimpanan Lokal (IndexedDB) aktif — file RAR tersimpan langsung di browser &amp; siap diunduh.
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnSeedDemo" type="button" class="text-army-700 hover:text-army-950 underline font-semibold cursor-pointer">
+          Muat Data Contoh
+        </button>
+        <span class="text-slate-300">|</span>
+        <button id="btnResetStorage" type="button" class="text-rose-600 hover:text-rose-800 underline font-semibold cursor-pointer">
+          Bersihkan Cache
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- KPI Summary Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Paket RAR</p>
+        <p id="statTotalFiles" class="mt-2 text-3xl font-extrabold text-army-900">0</p>
+        <p class="mt-1 text-xs text-slate-500">Arsip bulanan tersimpan</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Ukuran Arsip</p>
+        <p id="statTotalSize" class="mt-2 text-3xl font-extrabold text-army-800">0 MB</p>
+        <p class="mt-1 text-xs text-slate-500">Kapasitas paket terkompresi</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Periode Aktif</p>
+        <p id="statActiveMonth" class="mt-2 text-2xl font-extrabold text-gold-500">-</p>
+        <p class="mt-1 text-xs text-slate-500">Berdasarkan filter saat ini</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Unduhan</p>
+        <p id="statTotalDownloads" class="mt-2 text-3xl font-extrabold text-slate-800">0</p>
+        <p class="mt-1 text-xs text-slate-500">Akumulasi download arsip</p>
+      </div>
+    </section>
+
+    <!-- Filter & Search Bar -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label for="filterMonth" class="block text-xs font-semibold text-slate-600 mb-1">Bulan</label>
+          <select id="filterMonth" class="w-full rounded-xl border-slate-300 border px-3 py-2.5 text-sm focus:ring-2 focus:ring-army-700 focus:border-army-700 outline-none bg-white">
+            <option value="">Semua Bulan</option>
+            <option value="01">01 - Januari</option>
+            <option value="02">02 - Februari</option>
+            <option value="03">03 - Maret</option>
+            <option value="04">04 - April</option>
+            <option value="05">05 - Mei</option>
+            <option value="06">06 - Juni</option>
+            <option value="07">07 - Juli</option>
+            <option value="08">08 - Agustus</option>
+            <option value="09">09 - September</option>
+            <option value="10">10 - Oktober</option>
+            <option value="11">11 - November</option>
+            <option value="12">12 - Desember</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterYear" class="block text-xs font-semibold text-slate-600 mb-1">Tahun</label>
+          <select id="filterYear" class="w-full rounded-xl border-slate-300 border px-3 py-2.5 text-sm focus:ring-2 focus:ring-army-700 focus:border-army-700 outline-none bg-white">
+            <option value="">Semua Tahun</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterStatus" class="block text-xs font-semibold text-slate-600 mb-1">Status Verifikasi</label>
+          <select id="filterStatus" class="w-full rounded-xl border-slate-300 border px-3 py-2.5 text-sm focus:ring-2 focus:ring-army-700 focus:border-army-700 outline-none bg-white">
+            <option value="">Semua Status</option>
+            <option value="Terverifikasi">Terverifikasi</option>
+            <option value="Menunggu">Menunggu</option>
+            <option value="Revisi">Revisi</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="searchInput" class="block text-xs font-semibold text-slate-600 mb-1">Cari Nama File / Catatan</label>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Ketik nama file .rar atau catatan..."
+            class="w-full rounded-xl border-slate-300 border px-3 py-2.5 text-sm focus:ring-2 focus:ring-army-700 focus:border-army-700 outline-none"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Archive Table -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 id="secretActionsTrigger" class="text-base font-bold text-army-900 select-none cursor-pointer">Daftar Arsip Bulanan DUKOPS (.RAR)</h2>
+          <p id="archiveTableHint" class="text-xs text-slate-500">Arsip bulanan tersimpan dengan aman.</p>
+        </div>
+        <span id="resultCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-army-50 text-army-800 border border-army-100 self-start sm:self-auto">
+          0 data ditampilkan
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+              <th class="py-3.5 px-4 font-semibold">Periode</th>
+              <th class="py-3.5 px-4 font-semibold">File RAR</th>
+              <th class="py-3.5 px-4 font-semibold">Catatan</th>
+              <th class="py-3.5 px-4 font-semibold">Ukuran</th>
+              <th class="py-3.5 px-4 font-semibold">Status</th>
+              <th id="thActions" class="hidden py-3.5 px-4 font-semibold text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="archiveTableBody" class="divide-y divide-slate-100 text-sm">
+            <!-- Diisi oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="hidden py-14 px-6 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-army-50 text-army-700 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+          </svg>
+        </div>
+        <h3 class="text-sm font-bold text-slate-800">Belum ada arsip RAR ditemukan</h3>
+        <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+          Klik tombol <strong>Upload Arsip RAR</strong> untuk menambahkan laporan bulanan DUKOPS Babinsa, atau muat data contoh.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Upload Modal -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-army-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base font-bold">Upload Arsip Bulanan DUKOPS (.RAR)</h3>
+          <p class="text-xs text-army-100/80">Pastikan dokumen pendukung sudah dikompresi menjadi file RAR.</p>
+        </div>
+        <button id="btnCloseModal" type="button" class="text-army-100 hover:text-white p-1 rounded-lg cursor-pointer" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="uploadForm" class="p-6 space-y-4 overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inputMonth" class="block text-xs font-semibold text-slate-700 mb-1">Bulan Laporan *</label>
+            <select id="inputMonth" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-army-700 bg-white">
+              <option value="01">01 - Januari</option>
+              <option value="02">02 - Februari</option>
+              <option value="03">03 - Maret</option>
+              <option value="04">04 - April</option>
+              <option value="05">05 - Mei</option>
+              <option value="06">06 - Juni</option>
+              <option value="07">07 - Juli</option>
+              <option value="08">08 - Agustus</option>
+              <option value="09">09 - September</option>
+              <option value="10">10 - Oktober</option>
+              <option value="11">11 - November</option>
+              <option value="12" selected>12 - Desember</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="inputYear" class="block text-xs font-semibold text-slate-700 mb-1">Tahun *</label>
+            <input id="inputYear" type="number" min="2020" max="2035" value="2026" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-army-700" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inputStatus" class="block text-xs font-semibold text-slate-700 mb-1">Status Verifikasi</label>
+            <select id="inputStatus" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-army-700 bg-white">
+              <option value="Menunggu">Menunggu</option>
+              <option value="Terverifikasi">Terverifikasi</option>
+              <option value="Revisi">Revisi</option>
+            </select>
+          </div>
+          <div>
+            <label for="inputNotes" class="block text-xs font-semibold text-slate-700 mb-1">Catatan / Keterangan</label>
+            <input
+              id="inputNotes"
+              type="text"
+              placeholder="Contoh: Arsip DUKOPS bulanan..."
+              class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-army-700"
+            />
+          </div>
+        </div>
+
+        <!-- Dropzone RAR (Diperbesar) -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+            <label class="block text-xs font-semibold text-slate-700">File Arsip (.RAR) *</label>
+            <div class="flex items-center gap-1.5">
+              <button
+                id="btnPickRarGallery"
+                type="button"
+                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-army-50 hover:bg-army-100 text-army-900 border border-army-200 cursor-pointer"
+              >
+                Pilih dari Galeri / Media
+              </button>
+              <button
+                id="btnPickRarFiles"
+                type="button"
+                class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 cursor-pointer"
+              >
+                Pilih File .RAR
+              </button>
+            </div>
+          </div>
+          <div id="dropZone" class="border-2 border-dashed border-slate-300 rounded-2xl px-6 py-10 min-h-[180px] flex flex-col items-center justify-center text-center hover:border-army-700 transition cursor-pointer bg-slate-50/70">
+            <input id="rarFileInput" type="file" accept=".rar,application/x-rar-compressed,application/vnd.rar" class="hidden" />
+            <input id="rarGalleryInput" type="file" accept="image/*,.rar,application/x-rar-compressed,application/vnd.rar" class="hidden" />
+            <svg class="w-14 h-14 text-army-700 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+            <p id="dropZoneLabel" class="text-base font-semibold text-slate-700">
+              Klik untuk pilih file <span class="text-army-800 underline">.RAR</span> atau ambil dari galeri / seret ke sini
+            </p>
+            <p class="text-xs text-slate-500 mt-1.5">Maksimal 200 MB per paket arsip bulanan</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button id="btnCancelUpload" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-army-900 hover:bg-army-800 text-white text-sm font-bold shadow cursor-pointer">
+            Simpan Arsip RAR
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Branding / Logo & Title Modal -->
+  <div id="brandingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
+      <div class="bg-army-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold">Edit Logo &amp; Judul Aplikasi</h3>
+          <p class="text-xs text-army-100/80">Ambil logo dari galeri HP/komputer dan ubah nama instansi.</p>
+        </div>
+        <button id="btnCloseBrandingModal" type="button" class="text-army-100 hover:text-white p-1 rounded-lg cursor-pointer" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="brandingForm" class="p-6 space-y-4">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-army-900 border-2 border-gold-400 flex items-center justify-center overflow-hidden shrink-0">
+            <svg id="previewLogoSvg" class="w-9 h-9 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.9 8 11.3 4.6-1.4 8-6.2 8-11.3V5.5L12 2z" />
+            </svg>
+            <img id="previewLogoImg" alt="Preview Logo" class="hidden w-full h-full object-cover" />
+          </div>
+          <div class="space-y-1.5">
+            <input id="logoGalleryInput" type="file" accept="image/*" class="hidden" />
+            <div class="flex items-center gap-2 flex-wrap">
+              <button id="btnPickLogoGallery" type="button" class="px-3 py-2 rounded-xl bg-army-900 hover:bg-army-800 text-white text-xs font-semibold cursor-pointer">
+                Pilih Logo dari Galeri
+              </button>
+              <button id="btnResetLogo" type="button" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
+                Logo Bawaan
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500">Format PNG/JPG/WEBP (maks. 3 MB).</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="inputAppTitle" class="block text-xs font-semibold text-slate-700 mb-1">Judul Utama *</label>
+          <input id="inputAppTitle" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-army-700" />
+        </div>
+
+        <div>
+          <label for="inputAppSubtitle" class="block text-xs font-semibold text-slate-700 mb-1">Subjudul / Keterangan</label>
+          <input id="inputAppSubtitle" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-army-700" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button id="btnCancelBranding" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-army-900 hover:bg-army-800 text-white text-sm font-bold shadow cursor-pointer">
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-army-950 text-white px-4 py-3 rounded-xl shadow-xl border border-gold-400/50 text-sm font-medium">
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    /**
+     * SIM-DUKOPS BABINSA KORAMIL
+     * Penyimpanan arsip bulanan berbasis IndexedDB (mendukung Blob .RAR asli untuk diunduh).
+     */
+    const DB_NAME = 'SimDukopsBabinsaDB';
+    const DB_VERSION = 2;
+    const STORE_NAME = 'archives';
+    const SETTINGS_STORE = 'settings';
+    const MAX_FILE_SIZE = 200 * 1024 * 1024; // 200 MB
+    const MAX_LOGO_SIZE = 3 * 1024 * 1024; // 3 MB
+
+    const MONTH_NAMES = {
+      '01': 'Januari',
+      '02': 'Februari',
+      '03': 'Maret',
+      '04': 'April',
+      '05': 'Mei',
+      '06': 'Juni',
+      '07': 'Juli',
+      '08': 'Agustus',
+      '09': 'September',
+      '10': 'Oktober',
+      '11': 'November',
+      '12': 'Desember',
+    };
+
+    const DEFAULT_BRANDING = {
+      id: 'branding',
+      title: 'SIM-DUKOPS BABINSA KORAMIL',
+      subtitle: 'Sistem Penyimpanan & Unduh Dokumen Dukungan Operasi Bulanan Personel',
+      logoDataUrl: '',
+    };
+
+    let db = null;
+    let archives = [];
+    let selectedRarFile = null;
+    let branding = { ...DEFAULT_BRANDING };
+    let draftLogoDataUrl = '';
+    let showOwnerActions = false;
+
+    // Elements
+    const archiveTableBody = document.getElementById('archiveTableBody');
+    const emptyState = document.getElementById('emptyState');
+    const resultCount = document.getElementById('resultCount');
+    const uploadModal = document.getElementById('uploadModal');
+    const uploadForm = document.getElementById('uploadForm');
+    const dropZone = document.getElementById('dropZone');
+    const rarFileInput = document.getElementById('rarFileInput');
+    const rarGalleryInput = document.getElementById('rarGalleryInput');
+    const dropZoneLabel = document.getElementById('dropZoneLabel');
+
+    const brandingModal = document.getElementById('brandingModal');
+    const brandingForm = document.getElementById('brandingForm');
+    const logoGalleryInput = document.getElementById('logoGalleryInput');
+
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+
+    function showToast(message, isError = false) {
+      toastMessage.textContent = message;
+      toast.className = `fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl shadow-xl border text-sm font-medium ${
+        isError
+          ? 'bg-rose-950 text-rose-100 border-rose-400/60'
+          : 'bg-army-950 text-white border-gold-400/60'
+      }`;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.add('hidden'), 3400);
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 B';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openDb() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const database = event.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+          if (!database.objectStoreNames.contains(SETTINGS_STORE)) {
+            database.createObjectStore(SETTINGS_STORE, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = (event) => resolve(event.target.result);
+        request.onerror = (event) => reject(event.target.error);
+      });
+    }
+
+    function getBrandingSettings() {
+      return new Promise((resolve) => {
+        if (!db.objectStoreNames.contains(SETTINGS_STORE)) {
+          resolve({ ...DEFAULT_BRANDING });
+          return;
+        }
+        const tx = db.transaction(SETTINGS_STORE, 'readonly');
+        const store = tx.objectStore(SETTINGS_STORE);
+        const req = store.get('branding');
+        req.onsuccess = () => resolve(req.result ? { ...DEFAULT_BRANDING, ...req.result } : { ...DEFAULT_BRANDING });
+        req.onerror = () => resolve({ ...DEFAULT_BRANDING });
+      });
+    }
+
+    function saveBrandingSettings(data) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(SETTINGS_STORE, 'readwrite');
+        const store = tx.objectStore(SETTINGS_STORE);
+        const req = store.put({ ...DEFAULT_BRANDING, ...data, id: 'branding' });
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function applyBrandingToUi() {
+      const titleEl = document.getElementById('appTitleDisplay');
+      const subtitleEl = document.getElementById('appSubtitleDisplay');
+      const defaultLogoSvg = document.getElementById('defaultLogoSvg');
+      const customLogoImg = document.getElementById('customLogoImg');
+
+      titleEl.textContent = branding.title || DEFAULT_BRANDING.title;
+      subtitleEl.textContent = branding.subtitle || DEFAULT_BRANDING.subtitle;
+      document.title = `${branding.title || DEFAULT_BRANDING.title} — Arsip Bulanan RAR`;
+
+      if (branding.logoDataUrl) {
+        customLogoImg.src = branding.logoDataUrl;
+        customLogoImg.classList.remove('hidden');
+        defaultLogoSvg.classList.add('hidden');
+      } else {
+        customLogoImg.removeAttribute('src');
+        customLogoImg.classList.add('hidden');
+        defaultLogoSvg.classList.remove('hidden');
+      }
+    }
+
+    function syncBrandingPreview() {
+      const previewSvg = document.getElementById('previewLogoSvg');
+      const previewImg = document.getElementById('previewLogoImg');
+      if (draftLogoDataUrl) {
+        previewImg.src = draftLogoDataUrl;
+        previewImg.classList.remove('hidden');
+        previewSvg.classList.add('hidden');
+      } else {
+        previewImg.removeAttribute('src');
+        previewImg.classList.add('hidden');
+        previewSvg.classList.remove('hidden');
+      }
+    }
+
+    function openBrandingModal() {
+      draftLogoDataUrl = branding.logoDataUrl || '';
+      document.getElementById('inputAppTitle').value = branding.title || DEFAULT_BRANDING.title;
+      document.getElementById('inputAppSubtitle').value = branding.subtitle || DEFAULT_BRANDING.subtitle;
+      syncBrandingPreview();
+      brandingModal.classList.remove('hidden');
+      brandingModal.classList.add('flex');
+    }
+
+    function closeBrandingModal() {
+      brandingModal.classList.add('hidden');
+      brandingModal.classList.remove('flex');
+      logoGalleryInput.value = '';
+    }
+
+    function getAllArchives() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function putArchive(record) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.put(record);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function deleteArchiveById(id) {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function clearAllArchives() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.clear();
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function getFilteredArchives() {
+      const month = document.getElementById('filterMonth').value;
+      const year = document.getElementById('filterYear').value;
+      const status = document.getElementById('filterStatus').value;
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      return archives
+        .filter((item) => {
+          if (month && item.month !== month) return false;
+          if (year && String(item.year) !== year) return false;
+          if (status && item.status !== status) return false;
+          if (q) {
+            const hay = `${item.fileName} ${item.notes || ''} ${MONTH_NAMES[item.month] || ''} ${item.year}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
+    }
+
+    function renderStats(filtered) {
+      const totalFiles = archives.length;
+      const totalBytes = archives.reduce((acc, item) => acc + (item.fileSize || 0), 0);
+      const totalDownloads = archives.reduce((acc, item) => acc + (item.downloads || 0), 0);
+
+      const monthFilter = document.getElementById('filterMonth').value;
+      const yearFilter = document.getElementById('filterYear').value;
+      let activeLabel = 'Semua Periode';
+      if (monthFilter || yearFilter) {
+        const mText = monthFilter ? MONTH_NAMES[monthFilter] : 'Semua Bln';
+        const yText = yearFilter || 'Semua Thn';
+        activeLabel = `${mText} ${yText}`;
+      }
+
+      document.getElementById('statTotalFiles').textContent = totalFiles;
+      document.getElementById('statTotalSize').textContent = formatBytes(totalBytes);
+      document.getElementById('statActiveMonth').textContent = activeLabel;
+      document.getElementById('statTotalDownloads').textContent = totalDownloads;
+      resultCount.textContent = `${filtered.length} data ditampilkan`;
+    }
+
+    function renderTable() {
+      const filtered = getFilteredArchives();
+      renderStats(filtered);
+
+      const thActions = document.getElementById('thActions');
+      const archiveTableHint = document.getElementById('archiveTableHint');
+      if (thActions) thActions.classList.toggle('hidden', !showOwnerActions);
+      if (archiveTableHint) {
+        archiveTableHint.innerHTML = showOwnerActions
+          ? 'Mode Pemilik aktif — klik tombol <strong>RAR</strong> untuk mengunduh atau ikon sampah untuk menghapus.'
+          : 'Arsip bulanan tersimpan dengan aman.';
+      }
+
+      if (filtered.length === 0) {
+        archiveTableBody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      archiveTableBody.innerHTML = filtered
+        .map((item) => {
+          const period = `${MONTH_NAMES[item.month] || item.month} ${item.year}`;
+          const actionCell = showOwnerActions
+            ? `
+              <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-download-id="${escapeHtml(item.id)}"
+                    class="btn-download inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-army-900 hover:bg-army-800 text-white text-xs font-semibold shadow-xs cursor-pointer"
+                    title="Download file RAR"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+                    </svg>
+                    RAR (${item.downloads || 0})
+                  </button>
+                  <button
+                    type="button"
+                    data-delete-id="${escapeHtml(item.id)}"
+                    class="btn-delete p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 cursor-pointer"
+                    title="Hapus arsip"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            `
+            : '';
+          return `
+            <tr class="hover:bg-army-50/50 transition">
+              <td class="py-3.5 px-4 font-semibold text-army-900 whitespace-nowrap">${escapeHtml(period)}</td>
+              <td class="py-3.5 px-4">
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs bg-slate-100 text-slate-800 px-2.5 py-1 rounded-lg border border-slate-200">
+                  <svg class="w-3.5 h-3.5 text-gold-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm5 2h2v2H9V5zm0 4h2v2H9V9zm0 4h2v2H9v-2z" />
+                  </svg>
+                  ${escapeHtml(item.fileName)}
+                </span>
+              </td>
+              <td class="py-3.5 px-4 text-slate-600">
+                <div class="text-xs truncate max-w-[260px]">${escapeHtml(item.notes || '-')}</div>
+              </td>
+              <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap text-xs font-medium">${formatBytes(item.fileSize)}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <select
+                  data-status-id="${escapeHtml(item.id)}"
+                  class="status-select rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700 cursor-pointer"
+                >
+                  <option value="Menunggu" ${item.status === 'Menunggu' ? 'selected' : ''}>Menunggu</option>
+                  <option value="Terverifikasi" ${item.status === 'Terverifikasi' ? 'selected' : ''}>Terverifikasi</option>
+                  <option value="Revisi" ${item.status === 'Revisi' ? 'selected' : ''}>Revisi</option>
+                </select>
+              </td>
+              ${actionCell}
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    async function handleDownload(id) {
+      const record = archives.find((a) => a.id === id);
+      if (!record || !record.blob) {
+        showToast('File RAR tidak ditemukan di penyimpanan.', true);
+        return;
+      }
+
+      try {
+        const url = URL.createObjectURL(record.blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = record.fileName || 'DUKOPS_BABINSA.rar';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        record.downloads = (record.downloads || 0) + 1;
+        await putArchive(record);
+        renderTable();
+        showToast(`Mengunduh ${record.fileName}...`);
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal mengunduh file RAR.', true);
+      }
+    }
+
+    async function handleDelete(id) {
+      try {
+        await deleteArchiveById(id);
+        archives = archives.filter((a) => a.id !== id);
+        renderTable();
+        showToast('Arsip RAR berhasil dihapus.');
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal menghapus arsip.', true);
+      }
+    }
+
+    function exportCsv() {
+      if (archives.length === 0) {
+        showToast('Tidak ada data untuk direkap.', true);
+        return;
+      }
+      const headers = ['ID', 'Bulan', 'Tahun', 'Nama File RAR', 'Ukuran (Bytes)', 'Status', 'Unduhan', 'Catatan'];
+      const rows = archives.map((a) => [
+        a.id,
+        MONTH_NAMES[a.month] || a.month,
+        a.year,
+        a.fileName,
+        a.fileSize || 0,
+        a.status,
+        a.downloads || 0,
+        (a.notes || '').replace(/[\r\n,]+/g, ' '),
+      ]);
+      const csvContent = [headers, ...rows]
+        .map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `REKAP_DUKOPS_BABINSA_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('Rekap CSV berhasil diunduh.');
+    }
+
+    async function seedDemoData() {
+      const demos = [
+        {
+          id: 'demo-2026-12-01',
+          month: '12',
+          year: 2026,
+          fileName: 'DUKOPS_12_2026.rar',
+          status: 'Terverifikasi',
+          notes: 'Rekap giat Komsos, absensi, dan foto dokumentasi akhir tahun.',
+          downloads: 3,
+          uploadedAt: Date.now() - 300000,
+        },
+        {
+          id: 'demo-2026-11-02',
+          month: '11',
+          year: 2026,
+          fileName: 'DUKOPS_11_2026.rar',
+          status: 'Menunggu',
+          notes: 'Laporan bulanan ketahanan pangan & kerja bakti.',
+          downloads: 1,
+          uploadedAt: Date.now() - 600000,
+        },
+      ];
+
+      for (const d of demos) {
+        const sampleContent = `ARSIP CONTOH SIM-DUKOPS BABINSA KORAMIL\nPeriode: ${d.month}/${d.year}\nCatatan: ${d.notes}\n`;
+        const blob = new Blob([sampleContent], { type: 'application/x-rar-compressed' });
+        const record = { ...d, blob, fileSize: blob.size };
+        await putArchive(record);
+      }
+
+      archives = await getAllArchives();
+      renderTable();
+      showToast('Data contoh (.RAR) berhasil dimuat.');
+    }
+
+    // Modal controls
+    function openModal() {
+      uploadModal.classList.remove('hidden');
+      uploadModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      uploadModal.classList.add('hidden');
+      uploadModal.classList.remove('flex');
+      uploadForm.reset();
+      rarFileInput.value = '';
+      rarGalleryInput.value = '';
+      selectedRarFile = null;
+      dropZoneLabel.innerHTML = 'Klik untuk pilih file <span class="text-army-800 underline">.RAR</span> atau ambil dari galeri / seret ke sini';
+    }
+
+    function handleSelectedFile(file) {
+      if (!file) return;
+      const isRar = file.name.toLowerCase().endsWith('.rar');
+      if (!isRar) {
+        showToast('Hanya file berekstensi .RAR yang diperbolehkan untuk arsip.', true);
+        return;
+      }
+      if (file.size > MAX_FILE_SIZE) {
+        showToast('Ukuran file melebihi batas maksimal 200 MB.', true);
+        return;
+      }
+      selectedRarFile = file;
+      dropZoneLabel.innerHTML = `<span class="text-army-900 font-bold">${escapeHtml(file.name)}</span> <span class="text-xs text-slate-500">(${formatBytes(file.size)})</span>`;
+    }
+
+    // Event Listeners
+    // Akses rahasia pemilik: klik logo 5x berturut-turut atau tekan Ctrl+Shift+E
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    document.getElementById('secretBrandingTrigger').addEventListener('click', () => {
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openBrandingModal();
+        return;
+      }
+      logoTapTimer = setTimeout(() => {
+        logoTapCount = 0;
+      }, 1500);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        openBrandingModal();
+      }
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        showOwnerActions = !showOwnerActions;
+        renderTable();
+      }
+    });
+
+    // Akses rahasia pemilik untuk kolom Aksi: klik judul tabel 5x berturut-turut atau tekan Ctrl+Shift+A
+    let actionsTapCount = 0;
+    let actionsTapTimer = null;
+    document.getElementById('secretActionsTrigger').addEventListener('click', () => {
+      actionsTapCount += 1;
+      clearTimeout(actionsTapTimer);
+      if (actionsTapCount >= 5) {
+        actionsTapCount = 0;
+        showOwnerActions = !showOwnerActions;
+        renderTable();
+        return;
+      }
+      actionsTapTimer = setTimeout(() => {
+        actionsTapCount = 0;
+      }, 1500);
+    });
+
+    document.getElementById('btnCloseBrandingModal').addEventListener('click', closeBrandingModal);
+    document.getElementById('btnCancelBranding').addEventListener('click', closeBrandingModal);
+
+    document.getElementById('btnPickLogoGallery').addEventListener('click', () => logoGalleryInput.click());
+    logoGalleryInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Pilih file gambar (PNG/JPG/WEBP) dari galeri.', true);
+        return;
+      }
+      if (file.size > MAX_LOGO_SIZE) {
+        showToast('Ukuran logo maksimal 3 MB.', true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        draftLogoDataUrl = String(reader.result || '');
+        syncBrandingPreview();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnResetLogo').addEventListener('click', () => {
+      draftLogoDataUrl = '';
+      syncBrandingPreview();
+    });
+
+    brandingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newTitle = document.getElementById('inputAppTitle').value.trim();
+      const newSubtitle = document.getElementById('inputAppSubtitle').value.trim();
+      if (!newTitle) {
+        showToast('Judul aplikasi tidak boleh kosong.', true);
+        return;
+      }
+      try {
+        branding = {
+          id: 'branding',
+          title: newTitle,
+          subtitle: newSubtitle || DEFAULT_BRANDING.subtitle,
+          logoDataUrl: draftLogoDataUrl,
+        };
+        await saveBrandingSettings(branding);
+        applyBrandingToUi();
+        closeBrandingModal();
+        showToast('Logo dan judul berhasil diperbarui.');
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal menyimpan pengaturan logo & judul.', true);
+      }
+    });
+
+    document.getElementById('btnOpenUpload').addEventListener('click', openModal);
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    document.getElementById('btnCancelUpload').addEventListener('click', closeModal);
+    document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+    document.getElementById('btnSeedDemo').addEventListener('click', seedDemoData);
+
+    document.getElementById('btnResetStorage').addEventListener('click', async () => {
+      await clearAllArchives();
+      archives = [];
+      renderTable();
+      showToast('Cache penyimpanan lokal dibersihkan.');
+    });
+
+    document.getElementById('btnPickRarGallery').addEventListener('click', (e) => {
+      e.stopPropagation();
+      rarGalleryInput.click();
+    });
+    document.getElementById('btnPickRarFiles').addEventListener('click', (e) => {
+      e.stopPropagation();
+      rarFileInput.click();
+    });
+    dropZone.addEventListener('click', () => rarFileInput.click());
+    rarFileInput.addEventListener('change', (e) => handleSelectedFile(e.target.files[0]));
+    rarGalleryInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.type && file.type.startsWith('image/')) {
+        showToast('File gambar terdeteksi. Silakan pilih file arsip berekstensi .RAR.', true);
+        rarGalleryInput.value = '';
+        return;
+      }
+      handleSelectedFile(file);
+    });
+
+    ['dragenter', 'dragover'].forEach((evt) => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.add('drop-zone-active');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('drop-zone-active');
+      });
+    });
+    dropZone.addEventListener('drop', (e) => {
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      handleSelectedFile(file);
+    });
+
+    uploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedRarFile) {
+        showToast('Silakan pilih file .RAR terlebih dahulu.', true);
+        return;
+      }
+
+      const record = {
+        id: `rar-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        month: document.getElementById('inputMonth').value,
+        year: Number(document.getElementById('inputYear').value),
+        status: document.getElementById('inputStatus').value,
+        notes: document.getElementById('inputNotes').value.trim(),
+        fileName: selectedRarFile.name,
+        fileSize: selectedRarFile.size,
+        blob: selectedRarFile,
+        downloads: 0,
+        uploadedAt: Date.now(),
+      };
+
+      try {
+        await putArchive(record);
+        archives = await getAllArchives();
+        renderTable();
+        closeModal();
+        showToast(`Arsip ${record.fileName} berhasil disimpan.`);
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal menyimpan arsip RAR.', true);
+      }
+    });
+
+    // Delegated table events
+    archiveTableBody.addEventListener('click', (e) => {
+      const dlBtn = e.target.closest('.btn-download');
+      if (dlBtn) {
+        handleDownload(dlBtn.dataset.downloadId);
+        return;
+      }
+      const delBtn = e.target.closest('.btn-delete');
+      if (delBtn) {
+        handleDelete(delBtn.dataset.deleteId);
+      }
+    });
+
+    archiveTableBody.addEventListener('change', async (e) => {
+      if (e.target.classList.contains('status-select')) {
+        const id = e.target.dataset.statusId;
+        const record = archives.find((a) => a.id === id);
+        if (record) {
+          record.status = e.target.value;
+          await putArchive(record);
+          renderTable();
+          showToast(`Status diubah menjadi ${record.status}.`);
+        }
+      }
+    });
+
+    // Filter listeners
+    ['filterMonth', 'filterYear', 'filterStatus', 'searchInput'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderTable);
+      document.getElementById(id).addEventListener('change', renderTable);
+    });
+
+    // Init
+    (async function init() {
+      try {
+        db = await openDb();
+        branding = await getBrandingSettings();
+        applyBrandingToUi();
+        archives = await getAllArchives();
+        renderTable();
+      } catch (err) {
+        console.error(err);
+        showToast('IndexedDB tidak tersedia di browser ini.', true);
+      }
+    })();
+  </script>
+</body>
+</html>
